@@ -1,0 +1,153 @@
+<form
+  class="form-horizontal"
+  autocomplete="off"
+  #editLeaveForm="ngForm"
+  (ngSubmit)="save()">
+
+  <!-- Header -->
+  <abp-modal-header
+    [title]="'EditLeave' | localize"
+    (onCloseClick)="bsModalRef.hide()">
+  </abp-modal-header>
+
+  <div class="modal-body">
+
+    <!-- Employee Name -->
+    <div class="form-group row required">
+
+      <label class="col-md-3 col-form-label">
+        {{ 'EmployeeName' | localize }}
+      </label>
+
+      <div class="col-md-9">
+
+        <input
+          type="text"
+          class="form-control"
+          name="employeeName"
+          [(ngModel)]="leave.employeeName"
+          required
+          #empModel="ngModel" />
+
+        <abp-validation-summary
+          [control]="empModel">
+        </abp-validation-summary>
+
+      </div>
+    </div>
+
+    <!-- Leave Type -->
+    <div class="form-group row required">
+
+      <label class="col-md-3 col-form-label">
+        {{ 'LeaveType' | localize }}
+      </label>
+
+      <div class="col-md-9">
+
+        <input
+          type="text"
+          class="form-control"
+          name="leaveType"
+          [(ngModel)]="leave.leaveType"
+          required
+          #typeModel="ngModel" />
+
+        <abp-validation-summary
+          [control]="typeModel">
+        </abp-validation-summary>
+
+      </div>
+    </div>
+
+    <!-- Start Date -->
+    <div class="form-group row required">
+
+      <label class="col-md-3 col-form-label">
+        {{ 'StartDate' | localize }}
+      </label>
+
+      <div class="col-md-9">
+
+        <input
+          type="date"
+          class="form-control"
+          name="startDate"
+          [(ngModel)]="leave.startDate"
+          required />
+
+      </div>
+    </div>
+
+    <!-- End Date -->
+    <div class="form-group row required">
+
+      <label class="col-md-3 col-form-label">
+        {{ 'EndDate' | localize }}
+      </label>
+
+      <div class="col-md-9">
+
+        <input
+          type="date"
+          class="form-control"
+          name="endDate"
+          [(ngModel)]="leave.endDate"
+          required />
+
+      </div>
+    </div>
+
+    <!-- Reason -->
+    <div class="form-group row">
+
+      <label class="col-md-3 col-form-label">
+        {{ 'Reason' | localize }}
+      </label>
+
+      <div class="col-md-9">
+
+        <textarea
+          class="form-control"
+          rows="3"
+          name="reason"
+          [(ngModel)]="leave.reason">
+        </textarea>
+
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="form-group row required">
+
+      <label class="col-md-3 col-form-label">
+        {{ 'Status' | localize }}
+      </label>
+
+      <div class="col-md-9">
+
+        <select
+          class="form-control"
+          name="status"
+          [(ngModel)]="leave.status"
+          required>
+
+          <option value="Pending">Pending</option>
+          <option value="Approved">Approved</option>
+          <option value="Rejected">Rejected</option>
+
+        </select>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <abp-modal-footer
+    [cancelDisabled]="saving"
+    [saveDisabled]="!editLeaveForm.form.valid || saving"
+    (onCancelClick)="bsModalRef.hide()">
+  </abp-modal-footer>
+
+</form>

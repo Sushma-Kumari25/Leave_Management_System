@@ -1,0 +1,176 @@
+<div [@routerTransition]>
+
+  <!-- ================= HEADER ================= -->
+  <section class="content-header">
+    <div class="container-fluid">
+
+      <div class="row align-items-center">
+
+        <div class="col-6">
+          <h1>{{ 'Leaves' | localize }}</h1>
+        </div>
+
+        <div class="col-6 text-right">
+
+          <button
+            class="btn bg-blue"
+            (click)="createLeave()">
+
+            <i class="fa fa-plus-square mr-1"></i>
+
+            {{ 'CreateLeave' | localize }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CONTENT ================= -->
+  <section class="content px-2 pb-5">
+
+    <div class="container-fluid">
+
+      <div class="card mb-0 table-wrapper">
+
+        <!-- SEARCH -->
+        <div class="card-header">
+
+          <div class="row">
+
+            <div class="col-md-6"></div>
+
+            <div class="col-md-6">
+
+              <div class="input-group">
+
+                <div class="input-group-prepend">
+
+                  <button class="btn bg-blue" (click)="list()">
+                    <i class="fas fa-search"></i>
+                  </button>
+
+                </div>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="keyword"
+                  [placeholder]="'Search...' | localize"
+                  (keyup.enter)="list()" />
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="card-body">
+
+          <div class="table-responsive">
+
+            <p-table
+              class="leave-table"
+              #dataTable
+              [value]="leaves"
+              [lazy]="true"
+              (onLazyLoad)="list($event)"
+              [paginator]="false"
+              [rows]="10">
+
+              <!-- HEADER -->
+              <ng-template pTemplate="header">
+                <tr>
+
+                  <th>Employee</th>
+                  <th>Type</th>
+                  <th>Start Date</th>
+                  <th>End Date</th>
+                  <th>Status</th>
+                  <th>Reason</th>
+                  <th style="width: 150px;">Actions</th>
+
+                </tr>
+              </ng-template>
+
+              <!-- BODY -->
+              <ng-template pTemplate="body" let-record>
+                <tr>
+
+                  <td>{{ record.employeeName }}</td>
+
+                  <td>{{ record.leaveType }}</td>
+
+                  <td>{{ record.startDate | date:'dd/MM/yyyy' }}</td>
+
+                  <td>{{ record.endDate | date:'dd/MM/yyyy' }}</td>
+
+                  <!-- STATUS -->
+                  <td>
+                    <span class="badge"
+                      [ngClass]="{
+                        'badge-success': record.status === 'Approved',
+                        'badge-warning': record.status === 'Pending',
+                        'badge-danger': record.status === 'Rejected'
+                      }">
+
+                      {{ record.status }}
+
+                    </span>
+                  </td>
+
+                  <td>{{ record.reason }}</td>
+
+                  <!-- ACTIONS -->
+                  <td class="d-flex gap-2">
+
+                    <button
+                      class="btn btn-sm btn-secondary"
+                      (click)="editLeave(record)">
+
+                      Edit
+
+                    </button>
+
+                    <button
+                      class="btn btn-sm btn-danger"
+                      (click)="delete(record)">
+
+                      Delete
+
+                    </button>
+
+                  </td>
+
+                </tr>
+              </ng-template>
+
+            </p-table>
+
+            <!-- NO DATA -->
+            <div class="text-center primeng-no-data" *ngIf="leaves.length === 0">
+              {{ 'NoData' | localize }}
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- PAGINATION (optional future use) -->
+        <div class="card-footer bg-white border-top">
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
